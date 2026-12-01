@@ -34,6 +34,7 @@
   --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px -10px rgba(0,0,0,.6); color-scheme:dark}
 
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
@@ -84,8 +85,8 @@ h1,h2,h3{font-family:var(--f-display);line-height:1.08;text-wrap:balance;margin:
 .navrow a{flex:none;text-decoration:none;font-size:13px;font-weight:500;padding:6px 12px;border-radius:999px;opacity:.85;white-space:nowrap}
 .navrow a:hover{background:rgba(255,255,255,.1);opacity:1}
 .navrow a.on{background:#fff;color:var(--navy);opacity:1}
-@media (max-width:860px){.tbtn .lbl{display:none}.tbtn{padding:0 12px}.brand small{display:none}}
-@media (max-width:600px){.top > .wrap{flex-wrap:wrap;gap:10px}.search{order:3;flex-basis:100%}.brand-logo img{height:32px}.top-actions{margin-left:auto}}
+@media (max-width:1180px){.tbtn:not(.primary) .lbl{display:none}.tbtn{padding:0 12px}.brand small{display:none}}
+@media (max-width:600px){.tbtn .lbl{display:none}.top > .wrap{flex-wrap:wrap;gap:10px}.search{order:3;flex-basis:100%}.brand-logo img{height:32px}.top-actions{margin-left:auto}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% 10%,var(--navy-2) 0%,var(--navy) 60%);color:var(--hero-fg)}
@@ -347,6 +348,52 @@ footer .flogo img{height:44px}
 .cookie .row{display:flex;gap:8px;justify-content:flex-end}
 .cookie button.lk{border:0;background:none;color:var(--blue);cursor:pointer;padding:0;font-size:inherit;text-decoration:underline}
 .cookie .btn{padding:8px 16px}
+
+/* ---------- mejoras cliente ---------- */
+.fav{top:48px}
+.fav.on{background:#fff;color:#e0541a;border-color:#e0541a}
+.fav.on .ico,.btn.on .ico{fill:currentColor}
+.cstep{flex:1;display:flex;align-items:center;justify-content:space-between;height:38px;border-radius:10px;background:var(--ok);color:#fff;overflow:hidden;min-width:0}
+.cstep button{width:38px;height:38px;flex:none;border:0;background:transparent;color:#fff;font-size:20px;font-weight:700;cursor:pointer;line-height:1}
+.cstep button:hover{background:rgba(0,0,0,.15)}
+.cstep span{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.cstep b{font-size:14px}
+.pd-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.pd-actions .btn{padding:11px 12px;font-size:13px}
+.dtabs{display:flex;gap:4px;background:var(--surface-2);border-radius:10px;padding:4px;margin:4px 0 12px}
+.dtabs button{flex:1;border:0;background:none;border-radius:8px;padding:8px;font-weight:600;font-size:13px;cursor:pointer;color:var(--muted)}
+.dtabs button.on{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+.quick{display:grid;gap:8px;padding:12px;border:1px dashed var(--line);border-radius:12px;margin-bottom:6px}
+.quick .qrow{display:flex;gap:8px}
+.quick input{height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);min-width:0}
+.quick #qref{flex:1}
+.quick #qqty{width:60px;text-align:center;flex:none}
+.quick .btn{padding:0 14px;height:40px;flex:none}
+.qsug{display:grid;gap:2px}
+.qsug:empty{display:none}
+.qsug button{display:flex;gap:10px;align-items:center;border:0;background:none;text-align:left;padding:6px;border-radius:8px;cursor:pointer;font-size:13px;line-height:1.3}
+.qsug button:hover{background:var(--surface-2)}
+.qsug img{width:32px;height:32px;object-fit:contain;background:#fff;border-radius:6px;flex:none}
+.hist{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;gap:8px}
+.hist-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.hist-top b{font-size:14px}
+.hist ul{margin:0;padding-left:18px;font-size:13px;color:var(--muted)}
+.hist .btn{padding:9px 14px;font-size:13px;justify-self:start}
+.totop{position:fixed;z-index:64;right:max(16px,calc(env(safe-area-inset-right,0px) + 16px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow);transition:bottom .25s}
+.totop:hover{background:var(--blue)}
+body.cmp-on .totop{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.crow a{color:inherit;text-decoration:none;font-weight:600;word-break:break-word}
+.crow a:hover{text-decoration:underline}
+#printArea{display:none}
+@media print{
+  body{background:#fff;color:#000}
+  body::before{display:none}
+  body > *:not(#printArea){display:none!important}
+  #printArea{display:block!important;font:11pt/1.4 Arial,sans-serif;color:#000}
+  #printArea img{height:60px}
+  #printArea table{width:100%;border-collapse:collapse;margin:14px 0}
+  #printArea th,#printArea td{border-bottom:1px solid #999;padding:6px 4px;text-align:left;vertical-align:top}
+}
 </style>
 </head>
 <body>
@@ -365,6 +412,7 @@ footer .flogo img{height:44px}
     </div>
     <div class="top-actions">
       <a class="tbtn" href="http://www.juegovending.es/autenticacion/acceso" target="_blank" rel="noopener"><svg class="ico"><use href="#i-user"/></svg><span class="lbl">Acceso clientes</span></a>
+      <button class="tbtn" id="openFav" aria-label="Mis favoritos"><svg class="ico"><use href="#i-heart"/></svg><span class="lbl">Favoritos</span><span class="badge" id="favBadge"></span></button>
       <button class="tbtn" id="openCmp" aria-label="Comparativa"><svg class="ico"><use href="#i-compare"/></svg><span class="lbl">Comparar</span><span class="badge" id="cmpBadge"></span></button>
       <button class="tbtn primary" id="openOrder" aria-label="Mi pedido"><svg class="ico"><use href="#i-bag"/></svg><span class="lbl">Mi pedido</span><span class="badge" id="orderBadge"></span></button>
     </div>
@@ -382,8 +430,8 @@ footer .flogo img{height:44px}
       <h2>¿Necesitas precio o disponibilidad?</h2>
       <p>Somos distribuidores para hostelería, tiendas y vending en Almería. Escríbenos o llámanos y te preparamos el pedido.</p>
       <div class="cinfo">
-        <div class="crow"><svg class="ico"><use href="#i-phone"/></svg><div><small>Teléfono</small><b>950 391 549</b></div><button class="copy" data-copy="950391549">Copiar</button></div>
-        <div class="crow"><svg class="ico"><use href="#i-mail"/></svg><div><small>Email</small><b>administracion@juegovending.es</b></div><button class="copy" data-copy="administracion@juegovending.es">Copiar</button></div>
+        <div class="crow"><svg class="ico"><use href="#i-phone"/></svg><div><small>Teléfono · pulsa para llamar</small><b><a href="tel:+34950391549">950 391 549</a></b></div><button class="copy" data-copy="950391549">Copiar</button></div>
+        <div class="crow"><svg class="ico"><use href="#i-mail"/></svg><div><small>Email</small><b><a href="mailto:administracion@juegovending.es">administracion@juegovending.es</a></b></div><button class="copy" data-copy="administracion@juegovending.es">Copiar</button></div>
         <div class="crow"><svg class="ico"><use href="#i-pin"/></svg><div><small>Dirección</small><b>Paraje Hoya del Gallego, s/n · Almería</b></div></div>
       </div>
     </div>
@@ -416,6 +464,7 @@ footer .flogo img{height:44px}
     <div><h4>Otros</h4><ul>
       <li><a href="#novedades">Novedades</a></li>
       <li><a href="#destacados">Destacados</a></li>
+      <li><a href="#favoritos">Mis favoritos</a></li>
       <li><a href="#catalogo">Catálogo completo</a></li>
       <li><button id="footCmp">Comparativa</button></li>
     </ul></div>
@@ -440,6 +489,8 @@ footer .flogo img{height:44px}
 
 <div class="cmpbar" id="cmpbar"><span><b id="cmpN">0</b> para comparar</span><div class="thumbs" id="cmpThumbs"></div><button class="btn orange" id="cmpGo">Comparar</button><button class="x" id="cmpClear" aria-label="Vaciar comparativa"><svg class="ico"><use href="#i-x"/></svg></button></div>
 <div class="toast" id="toast"></div>
+<button class="totop" id="totop" hidden aria-label="Volver arriba"><svg class="ico"><use href="#i-up"/></svg></button>
+<div id="printArea"></div>
 <div class="cookie" id="cookie" hidden>
   <div><b>Este sitio solo usa cookies propias</b>, necesarias para su funcionamiento. JUEGOVENDING, SL no recaba ni cede datos personales sin tu consentimiento. Más información en la <button class="lk" data-legal="PoliticaCookies">Política de Cookies</button>.</div>
   <div class="row"><button class="btn orange" id="cookieOk">Aceptar</button></div>
@@ -465,6 +516,12 @@ footer .flogo img{height:44px}
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
   <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.1a4.3 4.3 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 </svg>
 
 <script src="data.js"></script>
@@ -517,24 +574,30 @@ window.__jvImgErr = el => { const p = BY.get(el.dataset.k); el.onerror = null; e
 const S = {
   view: 'home', fam: null, sub: null, q: '', onlyNov: false, onlyDest: false, onlyImg: false,
   sort: store.get('sort', 'az'), layout: store.get('layout', 'grid'), shown: 36,
-  order: store.get('order', []), cmp: store.get('cmp', [])
+  order: store.get('order', []), cmp: store.get('cmp', []), fav: store.get('fav', []),
+  last: store.get('last', null), tab: 'pedido'
 };
 
 /* ---------- cards ---------- */
 function card(p) {
-  const inOrder = S.order.some(o => o.key === p.key);
+  const line = S.order.find(o => o.key === p.key);
   const sub = SUB.get(p.sub);
   return `<article class="card" data-k="${p.key}">
     <button class="card-img" data-open="${p.key}" aria-label="Ver ${esc(p.name)}"><img loading="lazy" src="${imgSrc(p)}" alt="" data-k="${p.key}" onerror="__jvImgErr(this)"></button>
     <div class="card-tags">${p.nov ? '<span class="tag">Novedad</span>' : ''}${p.dest ? '<span class="tag dest">Destacado</span>' : ''}</div>
     <button class="cmp ${S.cmp.includes(p.key) ? 'on' : ''}" data-cmp="${p.key}" aria-pressed="${S.cmp.includes(p.key)}" title="Añadir a la comparativa" aria-label="Comparar ${esc(p.name)}"><svg class="ico"><use href="#i-compare"/></svg></button>
+    <button class="cmp fav ${S.fav.includes(p.key) ? 'on' : ''}" data-fav="${p.key}" aria-pressed="${S.fav.includes(p.key)}" title="Guardar en favoritos" aria-label="Favorito ${esc(p.name)}"><svg class="ico"><use href="#i-heart"/></svg></button>
     <div class="card-body">
       <div class="card-cat">${esc(sub ? sub.name : FAM.get(p.fam).name)}</div>
       <button class="card-name" data-open="${p.key}">${esc(p.name)}</button>
       ${p.fmts.length ? `<div class="fmts">${p.fmts.map(f => `<span class="fmt">${esc(f.toLowerCase().replace(/^./, c => c.toUpperCase()))}</span>`).join('')}</div>` : ''}
-      <div class="card-foot"><button class="add ${inOrder ? 'in' : ''}" data-add="${p.key}">${inOrder ? '<svg class="ico"><use href="#i-check"/></svg>En el pedido' : '<svg class="ico"><use href="#i-plus"/></svg>Añadir'}</button></div>
+      <div class="card-foot">${stepper(p, line)}</div>
     </div>
   </article>`;
+}
+function stepper(p, line) {
+  if (!line) return `<button class="add" data-add="${p.key}"><svg class="ico"><use href="#i-plus"/></svg>Añadir</button>`;
+  return `<div class="cstep" data-step-for="${p.key}"><button data-dec="${p.key}" aria-label="Quitar uno">−</button><span><b>${line.qty}</b> · ${esc(line.fmt.toLowerCase())}</span><button data-inc="${p.key}" aria-label="Añadir uno">+</button></div>`;
 }
 function famThumbs(f) {
   const pick = P.filter(p => p.fam === f.id && p.img);
@@ -574,6 +637,11 @@ function renderHome() {
     </div>
   </section>
 
+  ${(() => { const rec = store.get('recent', []).map(k => BY.get(k)).filter(Boolean); return rec.length ? `<section class="block" style="padding-bottom:0"><div class="wrap">
+    <div class="sec-head"><div><span class="eyebrow">Para ti</span><h2>Vistos recientemente</h2></div>${S.fav.length ? `<a class="link-btn" href="#favoritos">Mis favoritos (${S.fav.length}) <svg class="ico"><use href="#i-arrow"/></svg></a>` : ''}</div>
+    <div class="rail">${rec.map(card).join('')}</div>
+  </div></section>` : ''; })()}
+
   <section class="block"><div class="wrap">
     <div class="sec-head"><div><span class="eyebrow">Catálogo</span><h2>Explora por familia</h2></div><a class="link-btn" href="#catalogo">Ver los ${fmtN(P.length)} artículos <svg class="ico"><use href="#i-arrow"/></svg></a></div>
     <div class="fam-grid">${fams.map(f => `<button class="fam" data-fam="${f.id}">
@@ -610,6 +678,7 @@ function filtered() {
   if (S.onlyNov) list = list.filter(p => p.nov);
   if (S.onlyDest) list = list.filter(p => p.dest);
   if (S.onlyImg) list = list.filter(p => p.img);
+  if (S.onlyFav) list = list.filter(p => S.fav.includes(p.key));
   if (S.q) { const terms = norm(S.q).split(/\s+/).filter(Boolean); list = list.filter(p => terms.every(t => p.s.includes(t))); }
   const cmp = {
     az: (a, b) => a.raw.localeCompare(b.raw, 'es'), za: (a, b) => b.raw.localeCompare(a.raw, 'es'),
@@ -620,7 +689,7 @@ function filtered() {
 function renderCatalog(keepScroll) {
   const fam = S.fam != null ? FAM.get(S.fam) : null;
   const sub = S.sub ? SUB.get(S.sub) : null;
-  const title = S.q ? `Resultados para “${esc(S.q)}”` : sub ? esc(sub.name) : fam ? esc(fam.name) : S.onlyDest ? 'Destacados' : S.onlyNov ? 'Novedades' : 'Catálogo general';
+  const title = S.q ? `Resultados para “${esc(S.q)}”` : sub ? esc(sub.name) : fam ? esc(fam.name) : S.onlyFav ? 'Mis favoritos' : S.onlyDest ? 'Destacados' : S.onlyNov ? 'Novedades' : 'Catálogo general';
   const list = filtered();
   const base = S.q ? P.filter(p => norm(S.q).split(/\s+/).filter(Boolean).every(t => p.s.includes(t))) : P;
   const famCounts = new Map(); base.forEach(p => famCounts.set(p.fam, (famCounts.get(p.fam) || 0) + 1));
@@ -629,6 +698,7 @@ function renderCatalog(keepScroll) {
   if (S.onlyNov) chips.push(['nov', 'Novedades']);
   if (S.onlyDest) chips.push(['dest', 'Destacados']);
   if (S.onlyImg) chips.push(['img', 'Con foto']);
+  if (S.onlyFav) chips.push(['fav', 'Favoritos']);
 
   $('#main').innerHTML = `<div class="wrap"><div class="cat-layout">
     <aside class="filters" id="filters" aria-label="Filtros">
@@ -636,6 +706,7 @@ function renderCatalog(keepScroll) {
         <label><input type="checkbox" id="t-nov" ${S.onlyNov ? 'checked' : ''}> Novedades</label>
         <label><input type="checkbox" id="t-dest" ${S.onlyDest ? 'checked' : ''}> Destacados</label>
         <label><input type="checkbox" id="t-img" ${S.onlyImg ? 'checked' : ''}> Con fotografía</label>
+        <label><input type="checkbox" id="t-fav" ${S.onlyFav ? 'checked' : ''}> Mis favoritos (${S.fav.length})</label>
       </div></div>
       <div class="fgroup"><h4>Familia</h4><div class="flist">
         <button data-fam="all" class="${S.fam == null ? 'on' : ''}"><span>Todas</span><small>${fmtN(base.length)}</small></button>
@@ -671,6 +742,7 @@ function renderCatalog(keepScroll) {
       </div>
       ${list.length ? `<div class="grid ${S.layout === 'list' ? 'list' : ''}" id="grid">${list.slice(0, S.shown).map(card).join('')}</div>
         ${list.length > S.shown ? `<div class="more"><button id="more">Mostrar más · quedan ${fmtN(list.length - S.shown)}</button></div>` : ''}`
+      : S.onlyFav && !S.fav.length ? `<div class="empty"><h3>Aún no tienes favoritos</h3><p>Pulsa el corazón de cualquier producto para guardarlo aquí. Así tendrás a mano lo que pides siempre.</p><a class="btn orange" href="#catalogo">Explorar el catálogo</a></div>`
       : `<div class="empty"><h3>No encontramos ese artículo</h3><p>Prueba con otra palabra, la marca o el formato (por ejemplo “1L” o “lata”). Si no lo tenemos en catálogo, pregúntanos: muchas referencias se sirven bajo pedido.</p><a class="btn orange" href="#contacto">Preguntar por un producto</a></div>`}
     </div>
   </div></div>`;
@@ -698,8 +770,9 @@ function route() {
   if (!h || h === 'inicio') { if (S.view !== 'home') { S.view = 'home'; renderHome(); setNav(); } if (h === 'inicio') window.scrollTo(0, 0); return; }
   if (h === 'contacto') { if (S.view === 'product') {} return; }
   if ((m = h.match(/^articulo-(\d+)-(\d+)$/))) { const p = BY.get(m[1] + '_' + m[2]); if (p) { if (S.view === 'home' && !$('#inicio')) renderHome(); openProduct(p, true); } return; }
-  S.view = 'catalog'; S.shown = 36;
+  S.view = 'catalog'; S.shown = 36; S.onlyFav = false;
   if (h === 'catalogo') { S.fam = null; S.sub = null; S.onlyNov = false; S.onlyDest = false; }
+  else if (h === 'favoritos') { S.fam = null; S.sub = null; S.onlyFav = true; S.onlyNov = false; S.onlyDest = false; S.q = ''; }
   else if (h === 'novedades') { S.fam = null; S.sub = null; S.onlyNov = true; S.onlyDest = false; S.q = ''; }
   else if (h === 'destacados') { S.fam = null; S.sub = null; S.onlyDest = true; S.onlyNov = false; S.q = ''; }
   else if (h === 'buscar') {}
@@ -763,6 +836,7 @@ function closeAll() {
 }
 function openProduct(p, fromHash) {
   if (!p) return;
+  S.recent = [p.key, ...(store.get('recent', []).filter(k => k !== p.key))].slice(0, 12); store.set('recent', S.recent);
   if (!fromHash) { prevHash = location.hash.slice(1); history.replaceState(null, '', '#articulo-' + p.key.replace('_', '-')); }
   const fam = FAM.get(p.fam), sub = SUB.get(p.sub);
   const alts = P.filter(x => x.sub === p.sub && x.key !== p.key);
@@ -785,6 +859,10 @@ function openProduct(p, fromHash) {
         <button class="btn orange" id="padd" data-k="${p.key}"><svg class="ico"><use href="#i-bag"/></svg>${existing ? 'Actualizar pedido' : 'Añadir al pedido'}</button>
       </div>
       <button class="btn ghost" data-cmp="${p.key}"><svg class="ico"><use href="#i-compare"/></svg>${S.cmp.includes(p.key) ? 'Quitar de la comparativa' : 'Añadir a la comparativa'}</button>
+      <div class="pd-actions">
+        <button class="btn ghost ${S.fav.includes(p.key) ? 'on' : ''}" data-fav="${p.key}"><svg class="ico"><use href="#i-heart"/></svg><span>${S.fav.includes(p.key) ? 'En favoritos' : 'Guardar en favoritos'}</span></button>
+        <button class="btn ghost" data-share="${p.key}"><svg class="ico"><use href="#i-share"/></svg>Compartir</button>
+      </div>
       <div class="price-note"><svg class="ico"><use href="#i-info"/></svg><span>Los precios y el stock se muestran a clientes registrados. <a href="http://www.juegovending.es/autenticacion/acceso" target="_blank" rel="noopener">Acceso clientes</a> · o pídenos precio al enviar el pedido.</span></div>
     </div>
     ${alts.length ? `<div class="pd-alt"><h3>Otras alternativas en ${esc(sub?.name || fam.name)}</h3><div class="rail">${alts.slice(0, 10).map(card).join('')}</div></div>` : ''}
@@ -802,20 +880,38 @@ function addToOrder(key, fmt, qty, replace) {
   toast(`${p.name.slice(0, 40)}${p.name.length > 40 ? '…' : ''} añadido`, 'Ver pedido', openOrder);
 }
 function refreshCards(key) {
-  const inO = S.order.some(o => o.key === key);
-  $$(`[data-add="${key}"]`).forEach(b => { b.classList.toggle('in', inO); b.innerHTML = inO ? '<svg class="ico"><use href="#i-check"/></svg>En el pedido' : '<svg class="ico"><use href="#i-plus"/></svg>Añadir'; });
+  const line = S.order.find(o => o.key === key), p = BY.get(key);
+  $$(`.card[data-k="${key}"] .card-foot`).forEach(f => { f.innerHTML = stepper(p, line); });
+  $$(`.cmp-table [data-add="${key}"],.cmp-table [data-step-for="${key}"]`).forEach(el => { el.outerHTML = stepper(p, line); });
+}
+function changeQty(key, delta) {
+  const o = S.order.find(x => x.key === key); if (!o) return;
+  o.qty += delta;
+  if (o.qty < 1) { S.order = S.order.filter(x => x !== o); toast('Quitado del pedido'); }
+  saveOrder(); refreshCards(key);
+  if ($('#order').classList.contains('on')) renderOrder();
 }
 function orderText() {
   return S.order.map(o => { const p = BY.get(o.key); return `- ${o.qty} × ${o.fmt.toLowerCase()} · ${p.name} (Ref. ${p.ref})`; }).join('\n');
 }
 function renderOrder() {
   const body = $('#orderBody'), foot = $('#orderFoot');
+  const quick = `<div class="quick">
+      <div style="font-weight:600;font-size:13px">Pedido rápido por referencia o nombre</div>
+      <div class="qrow"><input id="qref" placeholder="Ej.: 20421 o Estrella Galicia" autocomplete="off" aria-label="Referencia o nombre"><input id="qqty" type="number" min="1" value="1" aria-label="Cantidad"><button class="btn orange" id="qadd">Añadir</button></div>
+      <div class="qsug" id="qsug"></div>
+    </div>`;
+  const hist = S.last && S.last.items.length ? `<div class="hist">
+      <div class="hist-top"><b><svg class="ico" style="vertical-align:-4px"><use href="#i-clock"/></svg> Tu último pedido</b><small style="color:var(--muted)">${esc(S.last.date)}</small></div>
+      <ul>${S.last.items.slice(0, 4).map(i => { const p = BY.get(i.key); return p ? `<li>${i.qty} × ${esc(p.name)}</li>` : ''; }).join('')}${S.last.items.length > 4 ? `<li>y ${S.last.items.length - 4} más…</li>` : ''}</ul>
+      <button class="btn orange" id="repeat"><svg class="ico"><use href="#i-repeat"/></svg>Repetir este pedido</button>
+    </div>` : '';
   if (!S.order.length) {
-    body.innerHTML = `<div class="dempty"><svg class="ico"><use href="#i-bag"/></svg><p><b>Tu pedido está vacío</b></p><p>Pulsa “Añadir” en cualquier artículo y aparecerá aquí con su formato y cantidad.</p><a class="btn orange" href="#catalogo" data-close>Ir al catálogo</a></div>`;
+    body.innerHTML = `${hist}${quick}<div class="dempty"><svg class="ico"><use href="#i-bag"/></svg><p><b>Tu pedido está vacío</b></p><p>Pulsa “Añadir” en cualquier artículo, o escribe arriba la referencia si ya la conoces.</p><a class="btn orange" href="#catalogo" data-close>Ir al catálogo</a></div>`;
     foot.innerHTML = ''; return;
   }
   const info = store.get('client', {});
-  body.innerHTML = S.order.map(o => { const p = BY.get(o.key); if (!p) return ''; const fmts = p.fmts.length ? p.fmts : ['UNIDAD x1'];
+  body.innerHTML = quick + S.order.map(o => { const p = BY.get(o.key); if (!p) return ''; const fmts = p.fmts.length ? p.fmts : ['UNIDAD x1'];
     return `<div class="line" data-k="${o.key}"><img src="${imgSrc(p)}" alt="" data-k="${p.key}" onerror="__jvImgErr(this)"><div><div class="ln">${esc(p.name)}</div><div class="mono" style="color:var(--muted)">Ref. ${p.ref}</div>
       <div class="lm"><select data-ofmt aria-label="Formato">${fmts.map(f => `<option ${f === o.fmt ? 'selected' : ''}>${esc(f)}</option>`).join('')}</select>
       <div class="qty"><button data-oq="-1" aria-label="Menos"><svg class="ico"><use href="#i-minus"/></svg></button><input data-oqty type="number" min="1" value="${o.qty}" aria-label="Cantidad"><button data-oq="1" aria-label="Más"><svg class="ico"><use href="#i-plus"/></svg></button></div></div></div>
@@ -828,7 +924,10 @@ function renderOrder() {
   const units = S.order.reduce((a, o) => a + o.qty, 0);
   foot.innerHTML = `<div style="display:flex;justify-content:space-between"><span>${S.order.length} artículos · ${units} bultos</span><button class="link-btn" id="oclear" style="color:var(--muted)">Vaciar</button></div>
     <button class="btn orange" id="omail"><svg class="ico"><use href="#i-send"/></svg>Enviar pedido por email</button>
-    <button class="btn ghost" id="ocopy"><svg class="ico"><use href="#i-copy"/></svg>Copiar resumen</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="btn ghost" id="ocopy"><svg class="ico"><use href="#i-copy"/></svg>Copiar</button>
+      <button class="btn ghost" id="oprint"><svg class="ico"><use href="#i-print"/></svg>Imprimir</button>
+    </div>
     <p class="note">Se enviará a administracion@juegovending.es. También puedes llamar al 950 391 549 y dictarlo.</p>`;
 }
 function fullOrder() {
@@ -837,6 +936,7 @@ function fullOrder() {
 }
 function openOrder() { lastFocus = document.activeElement; renderOrder(); $('#order').classList.add('on'); $('#scrim').classList.add('on'); document.body.style.overflow = 'hidden'; }
 $('#order').addEventListener('input', e => {
+  if (e.target.id === 'qref') { quickSuggest(e.target.value); return; }
   if (e.target.matches('#o-company,#o-contact,#o-notes')) { store.set('client', { company: $('#o-company').value, contact: $('#o-contact').value, notes: $('#o-notes').value }); return; }
   const line = e.target.closest('.line'); if (!line) return; const o = S.order.find(x => x.key === line.dataset.k);
   if (e.target.matches('[data-oqty]')) { o.qty = Math.max(1, parseInt(e.target.value) || 1); saveOrder(); }
@@ -852,8 +952,52 @@ $('#order').addEventListener('click', e => {
     return; }
   if (t.id === 'oclear') { const old = S.order; S.order = []; saveOrder(); old.forEach(o => refreshCards(o.key)); renderOrder(); toast('Pedido vaciado', 'Deshacer', () => { S.order = old; saveOrder(); old.forEach(o => refreshCards(o.key)); renderOrder(); }); }
   if (t.id === 'ocopy') copyText(fullOrder(), 'Resumen del pedido copiado');
-  if (t.id === 'omail') { location.href = `mailto:administracion@juegovending.es?subject=${encodeURIComponent('Pedido ' + (store.get('client', {}).company || 'web'))}&body=${encodeURIComponent(fullOrder())}`; toast('Abriendo tu programa de correo con el pedido'); }
+  if (t.id === 'oprint') printOrder();
+  if (t.id === 'repeat') { S.last.items.forEach(i => { if (!BY.has(i.key)) return; const ex = S.order.find(o => o.key === i.key); if (ex) ex.qty += i.qty; else S.order.push({ ...i }); refreshCards(i.key); }); saveOrder(); renderOrder(); toast('Último pedido añadido. Revisa las cantidades y envíalo'); }
+  if (t.id === 'qadd') quickAdd();
+  if (t.dataset.qpick) { quickAdd(t.dataset.qpick); }
+  if (t.id === 'omail') {
+    S.last = { date: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }), items: S.order.map(o => ({ ...o })) }; store.set('last', S.last);
+    location.href = `mailto:administracion@juegovending.es?subject=${encodeURIComponent('Pedido ' + (store.get('client', {}).company || 'web'))}&body=${encodeURIComponent(fullOrder())}`; toast('Abriendo tu programa de correo con el pedido'); }
 });
+$('#order').addEventListener('keydown', e => { if (e.target.id === 'qref' && e.key === 'Enter') { e.preventDefault(); quickAdd(); } });
+function quickMatches(v) {
+  v = v.trim(); if (!v) return [];
+  if (/^\d+$/.test(v)) { const exact = P.filter(p => p.ref === v); return exact.length ? exact : P.filter(p => p.ref.startsWith(v)).slice(0, 5); }
+  const terms = norm(v).split(/\s+/); return P.filter(p => terms.every(t => p.s.includes(t))).slice(0, 5);
+}
+function quickSuggest(v) {
+  const box = $('#qsug'); if (!box) return;
+  const m = v.trim().length >= 2 ? quickMatches(v) : [];
+  box.innerHTML = m.map(p => `<button data-qpick="${p.key}"><img src="${imgSrc(p)}" alt="" data-k="${p.key}" onerror="__jvImgErr(this)"><span><b class="mono">${p.ref}</b> · ${esc(p.name)}</span></button>`).join('');
+}
+function quickAdd(key) {
+  const inp = $('#qref'), qty = Math.max(1, parseInt($('#qqty').value) || 1);
+  let p = key ? BY.get(key) : null;
+  if (!p) { const m = quickMatches(inp.value); if (m.length === 1 || (m.length && /^\d+$/.test(inp.value.trim()) && m[0].ref === inp.value.trim())) p = m[0]; else if (m.length) { quickSuggest(inp.value); toast('Hay varias coincidencias: elige una de la lista'); return; } else { toast('No encontramos esa referencia'); return; } }
+  const ex = S.order.find(o => o.key === p.key);
+  if (ex) ex.qty += qty; else S.order.push({ key: p.key, fmt: p.fmts.find(x => /^CAJA/.test(x)) || p.fmts[0] || 'UNIDAD x1', qty });
+  saveOrder(); refreshCards(p.key); renderOrder(); toast(`${p.name.slice(0, 40)} añadido`);
+  setTimeout(() => $('#qref')?.focus(), 30);
+}
+function printOrder() {
+  const c = store.get('client', {});
+  $('#printArea').innerHTML = `<img src="img/logo.png" alt="Juegovending"><h2>Solicitud de pedido</h2>
+    <p>Fecha: ${new Date().toLocaleDateString('es-ES')}<br>Establecimiento: ${esc(c.company || '')}<br>Contacto: ${esc(c.contact || '')}</p>
+    <table><thead><tr><th>Ref.</th><th>Artículo</th><th>Formato</th><th>Cantidad</th></tr></thead><tbody>
+    ${S.order.map(o => { const p = BY.get(o.key); return `<tr><td>${p.ref}</td><td>${esc(p.name)}</td><td>${esc(o.fmt.toLowerCase())}</td><td>${o.qty}</td></tr>`; }).join('')}</tbody></table>
+    <p>Observaciones: ${esc(c.notes || '')}</p><p>JUEGOVENDING, SL · Tel. 950 391 549 · administracion@juegovending.es</p>`;
+  try { window.print(); } catch { toast('Usa Ctrl+P para imprimir'); }
+}
+
+/* ---------- favoritos ---------- */
+function saveFav() { store.set('fav', S.fav); $('#favBadge').textContent = S.fav.length || ''; $('#favBadge').dataset.n = S.fav.length; }
+function toggleFav(k) {
+  const on = !S.fav.includes(k);
+  S.fav = on ? [...S.fav, k] : S.fav.filter(x => x !== k); saveFav();
+  $$(`[data-fav="${k}"]`).forEach(b => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); const s = b.querySelector('span'); if (s) s.textContent = on ? 'En favoritos' : 'Guardar en favoritos'; });
+  toast(on ? 'Guardado en favoritos' : 'Quitado de favoritos', on ? 'Ver favoritos' : null, () => { closeAll(); go('favoritos'); });
+}
 
 /* ---------- compare ---------- */
 function saveCmp() {
@@ -862,6 +1006,7 @@ function saveCmp() {
   $('#cmpN').textContent = S.cmp.length;
   $('#cmpThumbs').innerHTML = S.cmp.map(k => { const p = BY.get(k); return p ? `<img src="${imgSrc(p)}" alt="" data-k="${k}" onerror="__jvImgErr(this)">` : ''; }).join('');
   $('#cmpbar').classList.toggle('on', S.cmp.length > 0);
+  document.body.classList.toggle('cmp-on', S.cmp.length > 0);
   $$('[data-cmp]').forEach(b => { const on = S.cmp.includes(b.dataset.cmp); if (b.classList.contains('cmp')) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); } else b.lastChild.textContent = on ? 'Quitar de la comparativa' : 'Añadir a la comparativa'; });
 }
 function toggleCmp(k) {
@@ -915,7 +1060,11 @@ document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if (!t) return;
   const d = t.dataset;
   if (d.open) { e.preventDefault(); openProduct(BY.get(d.open)); return; }
-  if (d.add) { e.preventDefault(); const ex = S.order.some(o => o.key === d.add); if (ex) openOrder(); else addToOrder(d.add); return; }
+  if (d.add) { e.preventDefault(); addToOrder(d.add); return; }
+  if (d.inc) { changeQty(d.inc, 1); return; }
+  if (d.dec) { changeQty(d.dec, -1); return; }
+  if (d.fav) { e.preventDefault(); toggleFav(d.fav); return; }
+  if (d.share) { const p = BY.get(d.share); const url = location.href.split('#')[0] + '#articulo-' + p.key.replace('_', '-'); copyText(`${p.name} (Ref. ${p.ref}) · ${url}`, 'Enlace del producto copiado'); return; }
   if (d.cmp) { e.preventDefault(); toggleCmp(d.cmp); return; }
   if (d.cmprm) { toggleCmp(d.cmprm); S.cmp.length ? openCompare() : closeAll(); return; }
   if (d.legal) { e.preventDefault(); openLegal(d.legal); return; }
@@ -926,7 +1075,7 @@ document.addEventListener('click', e => {
   if (d.fam) { closeModalOnly(); S.q = d.fam === 'all' ? S.q : ''; if (d.fam !== 'all') { q.value = ''; $('#qClear').hidden = true; } S.onlyNov = S.onlyDest = false; go(d.fam === 'all' ? (S.q ? 'buscar' : 'catalogo') : famHash(+d.fam)); if (d.fam === 'all' && S.q) { S.fam = null; S.sub = null; renderCatalog(); } return; }
   if (d.sub) { closeModalOnly(); S.q = ''; q.value = ''; S.onlyNov = S.onlyDest = false; go(famHash(null, d.sub)); return; }
   if (d.layout) { S.layout = d.layout; store.set('layout', S.layout); $('#grid')?.classList.toggle('list', S.layout === 'list'); $$('[data-layout]').forEach(b => b.classList.toggle('on', b.dataset.layout === S.layout)); return; }
-  if (d.unset) { if (d.unset === 'q' || d.unset === 'all') { S.q = ''; q.value = ''; $('#qClear').hidden = true; } if (d.unset === 'nov' || d.unset === 'all') S.onlyNov = false; if (d.unset === 'dest' || d.unset === 'all') S.onlyDest = false; if (d.unset === 'img' || d.unset === 'all') S.onlyImg = false; if (d.unset === 'all') { S.fam = null; S.sub = null; } S.shown = 36; renderCatalog(true); return; }
+  if (d.unset) { if (d.unset === 'q' || d.unset === 'all') { S.q = ''; q.value = ''; $('#qClear').hidden = true; } if (d.unset === 'nov' || d.unset === 'all') S.onlyNov = false; if (d.unset === 'dest' || d.unset === 'all') S.onlyDest = false; if (d.unset === 'img' || d.unset === 'all') S.onlyImg = false; if (d.unset === 'fav' || d.unset === 'all') S.onlyFav = false; if (d.unset === 'all') { S.fam = null; S.sub = null; } S.shown = 36; renderCatalog(true); return; }
   if (t.id === 'more') { loadMore(); return; }
   if (t.id === 'fbtn') { $('#filters').classList.add('open'); $('#scrim').classList.add('on'); return; }
   if (t.id === 'padd') { const fmt = $('input[name=pfmt]:checked')?.value; const qty = Math.max(1, parseInt($('#pqty').value) || 1); addToOrder(t.dataset.k, fmt, qty, true); t.innerHTML = '<svg class="ico"><use href="#i-check"/></svg>Añadido al pedido'; return; }
@@ -940,6 +1089,7 @@ document.addEventListener('change', e => {
   if (e.target.id === 't-nov') { S.onlyNov = e.target.checked; S.shown = 36; renderCatalog(true); }
   if (e.target.id === 't-dest') { S.onlyDest = e.target.checked; S.shown = 36; renderCatalog(true); }
   if (e.target.id === 't-img') { S.onlyImg = e.target.checked; S.shown = 36; renderCatalog(true); }
+  if (e.target.id === 't-fav') { S.onlyFav = e.target.checked; S.shown = 36; renderCatalog(true); }
 });
 document.addEventListener('submit', e => {
   if (e.target.id === 'heroSearch') { e.preventDefault(); doSearch($('#hq').value); }
@@ -947,6 +1097,9 @@ document.addEventListener('submit', e => {
 $('#mclose').onclick = closeAll; $('#scrim').onclick = closeAll;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 $('#openOrder').onclick = openOrder;
+$('#openFav').onclick = () => go('favoritos');
+$('#totop').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+window.addEventListener('scroll', () => { $('#totop').hidden = window.scrollY < 900; }, { passive: true });
 $('#openCmp').onclick = openCompare; $('#footCmp').onclick = openCompare; $('#cmpGo').onclick = openCompare;
 $('#cmpClear').onclick = () => { S.cmp = []; saveCmp(); };
 
@@ -968,7 +1121,7 @@ if (!store.get('cookies', false)) $('#cookie').hidden = false;
 $('#cookieOk').onclick = () => { store.set('cookies', true); $('#cookie').hidden = true; };
 
 /* boot */
-saveOrder(); saveCmp();
+saveOrder(); saveCmp(); saveFav();
 renderHome();
 window.addEventListener('hashchange', route);
 route();
